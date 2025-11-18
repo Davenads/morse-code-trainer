@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn and practice Morse code with an interactive web-based trainer">
+  <title>Morse Code Trainer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Morse Code Trainer</h1>
+      <p class="subtitle">Convert text to morse code audio</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <label for="text-input">Enter text to convert:</label>
+        <textarea
+          id="text-input"
+          placeholder="Type your message here..."
+          rows="4"
+          aria-describedby="input-help"
+        ></textarea>
+        <p id="input-help" class="help-text">
+          Supports A-Z, 0-9, and common punctuation
+        </p>
+      </section>
+
+      <section class="controls-section">
+        <div class="control-group">
+          <label for="speed-slider">Speed:</label>
+          <div class="speed-control">
+            <input
+              type="range"
+              id="speed-slider"
+              min="5"
+              max="40"
+              value="20"
+              step="1"
+              aria-label="Morse code speed in words per minute"
+            >
+            <span id="speed-value" class="speed-value" aria-live="polite">20 WPM</span>
+          </div>
+          <p class="help-text small">5-40 words per minute</p>
+        </div>
+
+        <div class="button-group">
+          <button id="play-button" class="btn btn-primary">
+            <span class="btn-icon">▶</span> Play
+          </button>
+          <button id="stop-button" class="btn btn-secondary disabled" disabled>
+            <span class="btn-icon">■</span> Stop
+          </button>
+        </div>
+      </section>
+
+      <section class="display-section">
+        <div class="morse-display">
+          <div class="display-label">Currently playing:</div>
+          <div class="display-content">
+            <div class="display-char" id="current-char" aria-live="polite"></div>
+            <div class="display-morse" id="current-morse" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-section">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="info-box">
+        <h2>About Morse Code</h2>
+        <p>
+          Morse code uses dots (·) and dashes (−) to represent characters.
+          Standard timing: dot = 1 unit, dash = 3 units, gap between symbols = 1 unit,
+          gap between characters = 3 units, gap between words = 7 units.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
