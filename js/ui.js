@@ -110,13 +110,22 @@ export class UIController {
   showCurrentCharacter(char, morse) {
     if (char === null) {
       this.elements.currentChar.textContent = '';
-      this.elements.currentMorse.textContent = '';
+      this.elements.currentMorse.innerHTML = '';
     } else if (char === ' ') {
       this.elements.currentChar.textContent = '(space)';
-      this.elements.currentMorse.textContent = '';
+      this.elements.currentMorse.innerHTML = '';
     } else {
       this.elements.currentChar.textContent = char;
-      this.elements.currentMorse.textContent = morse;
+      // Render dots and dashes as styled elements for better visibility
+      const morseHTML = morse.split('').map(symbol => {
+        if (symbol === '.') {
+          return '<span class="morse-dot">●</span>';
+        } else if (symbol === '-') {
+          return '<span class="morse-dash">▬</span>';
+        }
+        return '';
+      }).join('');
+      this.elements.currentMorse.innerHTML = morseHTML;
     }
   }
 

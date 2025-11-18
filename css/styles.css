@@ -294,12 +294,35 @@ input[type="range"]:disabled {
 }
 
 .display-morse {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-  letter-spacing: 0.3em;
+  font-size: 2rem;
   min-height: 2rem;
   font-family: 'Courier New', monospace;
+  display: flex;
+  gap: 0.3em;
+  align-items: center;
+  justify-content: center;
+}
+
+.morse-dot {
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1;
+  height: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.morse-dash {
+  color: var(--color-primary);
+  font-weight: 900;
+  line-height: 1;
+  height: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scaleX(2);
+  margin: 0 0.4em;
 }
 
 /* === Status Section === */
